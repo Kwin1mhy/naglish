@@ -1,0 +1,8 @@
+{
+  "name": "naglish",
+  "private": true,
+  "description": "เว็บติวภาษาอังกฤษ KMITL Exit Exam กับนาคน้อย",
+  "scripts": {
+    "start": "npx --yes serve@14.2.4 -l 3000 ."
+  }
+}

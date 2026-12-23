@@ -1,0 +1,3 @@
+/* เกม: ฟองเสียงบาดาล */
+function playPop(){N={s:0,end:Date.now()+6e4};popNew();const f=()=>{if(!N)return;const l=Math.max(0,Math.ceil((N.end-Date.now())/1000));info(`<button class="lis" data-a="say" data-t="${N.w[1]}" style="color:var(--ink);font-size:16px;min-height:48px">${spk}${t('ฟังอีกครั้ง','Again')}</button>`,`${t('คะแนน','Score')} ${N.s} &nbsp;${l} ${t('วิ','s')}`);l?later(f,1000):over('pop',N.s)};f()}
+function popNew(){const o=shuf(W).slice(0,5);N.w=o[0];const ag=$('gt').querySelector('[data-t]');if(ag)ag.dataset.t=N.w[1];$('pit').innerHTML=shuf(o).map((w,i)=>`<button class="bub" data-a="pop" data-t="${w[1]}" style="left:${[6,39,70,21,56][i]}%;top:${[8,20,6,55,54][i]}%;animation-delay:-${i*.7}s">${w[1]}</button>`).join('');speak(N.w[1],1)}

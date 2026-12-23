@@ -1,0 +1,3 @@
+/* เกม: ไข่มุกจับคู่ */
+function playPair(){const ws=shuf(W).slice(0,6);N={n:0,ok:[],op:[],c:shuf(ws.flatMap((w,i)=>[{i,x:w[0]},{i,x:w[1],e:1}]))};pairDraw()}
+function pairDraw(){info(`${t('จับได้','Matched')} ${N.ok.length}/6`,`${t('เปิดไป','Turns')} ${N.n}`);$('pit').innerHTML=N.c.map((c,k)=>{const o=N.op.includes(k)||N.ok.includes(c.i);return`<button data-a="flip" data-i="${k}" class="${o?'o':''} ${N.ok.includes(c.i)?'k':''}" ${o?`>${c.x}`:`aria-label="${k+1}"><svg viewBox="0 0 60 50" aria-hidden="true"><path d="M4 34Q4 4 30 4t26 30l-18 10H22z" fill="#fff" opacity=".9"/><path d="M30 6v36M18 9l6 32M42 9l-6 32M8 20l12 20M52 20 40 40" stroke="#f4502a" stroke-width="2.5"/></svg>`}</button>`}).join('')}

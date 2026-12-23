@@ -1,0 +1,7 @@
+/* ส่วนหัว (เมนู ปุ่มภาษา) และส่วนท้ายเว็บ */
+header{position:sticky;top:0;z-index:9;background:#fff;display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:8px max(16px,4vw)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:600 22px Mitr,sans-serif;white-space:nowrap}.logo svg{width:42px;height:46px}
+nav{display:flex;gap:2px;flex:1 1 0;justify-content:safe center;overflow-x:auto}nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;padding:9px clamp(9px,.95vw,14px);border-radius:99px}nav a:hover{background:var(--pale)}nav a.on{background:var(--sun)}
+.lang{display:flex;border-radius:99px;background:var(--pale);padding:3px}.lang button{border:0;background:none;border-radius:99px;min-width:44px;height:40px;font-weight:700}.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+header .b{min-height:44px;padding:6px 18px;box-shadow:none}@media(max-width:1120px){nav{order:3;flex:1 0 100%;justify-content:safe start}.logo{margin-right:auto}}@media(max-width:480px){header{column-gap:8px}header .b{padding:6px 13px;font-size:15px}.logo{font-size:17px;gap:3px}.logo svg{width:32px;height:36px}.lang button{min-width:38px}}
+footer{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;padding-block:34px!important}footer a{color:#fff;margin-right:18px;display:inline-block;padding:8px 0}footer .logo{color:#fff}

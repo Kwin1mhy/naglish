@@ -1,0 +1,2 @@
+/* หน้าเกี่ยวกับเรา */
+.ab{background:var(--sea);color:#fff;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:center;padding-bottom:0!important}.ab .t{display:grid;gap:16px;padding-bottom:clamp(36px,5vw,72px)}.ab p{font-size:19px}.ab .jib{width:min(300px,100%);height:auto;margin:auto}.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.fx .jib{width:110px;height:120px;margin-bottom:10px}@media(max-width:700px){.ab,.fx{grid-template-columns:minmax(0,1fr)}.ab .t{padding-bottom:0}.ab .jib{width:200px}}

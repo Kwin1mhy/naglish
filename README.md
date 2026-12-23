@@ -8,14 +8,58 @@
 - เกม 7 เกม พร้อมระบบสตรีค
 - สลับไทย/อังกฤษได้
 
-## โครงไฟล์
-
-- `index.html` หน้าเว็บทั้งหมด (HTML, CSS, JavaScript)
-- `voice/` เสียงพากย์
-
 ## เปิดในเครื่อง
 
-รัน `python -m http.server` ในโฟลเดอร์นี้ แล้วเปิด http://localhost:8000
+```
+npm start
+```
+
+แล้วเปิด http://localhost:3000 (ต้องมี Node.js)
+
+## โครงไฟล์
+
+```
+index.html              หน้าเว็บ (HTML ล้วน) + ลำดับการโหลด css/js
+assets/voice/           ไฟล์เสียงพากย์นาคน้อย v01–v91.mp3
+
+css/
+  base.css              สีธีม ตัวอักษร ปุ่ม แอนิเมชันนาคน้อย
+  layout.css            ส่วนหัว (เมนู) และส่วนท้าย
+  pages/                หน้าก่อนล็อกอิน: home, about, books, login
+  app/study.css         หน้าหลังล็อกอิน: บึงของฉัน คลังข้อสอบ บทเรียน ลองสอบ
+  app/games.css         ห้องเกม
+
+js/
+  data/                 ★ เนื้อหาทั้งหมด (จะย้ายไป Database)
+    questions.js          ข้อสอบ + หมวด
+    lessons.js            บทเรียน
+    books.js              หนังสือแนะนำ
+    game-words.js         คำศัพท์/ประโยคที่ใช้ในเกม
+    mascot-lines.js       คำพูดนาคน้อย
+    voice-map.js          ประโยค → ไฟล์เสียง
+  core/
+    helpers.js            ตัวช่วย $(), t() สองภาษา, shuf()
+    storage.js          ★ สถานะผู้ใช้และการบันทึก (จุดเชื่อม Database)
+    audio.js              เล่นเสียง
+    router.js             เปลี่ยนหน้าตาม #hash
+    actions.js            ปุ่มทั้งเว็บ (data-a="ชื่อ" → A.ชื่อ)
+    input.js              เมาส์ นิ้ว คีย์บอร์ด
+  mascot/               วาดนาคน้อย (SVG, canvas) และการจิ้มให้พูด
+  components/           การ์ดข้อสอบที่ใช้ซ้ำ
+  pages/                หน้าแรก, หน้าหนังสือ
+  app/                  หน้าหลังล็อกอิน (dashboard, question-bank, lessons, mock-test)
+  games/                engine.js ระบบกลาง + ไฟล์ละเกม
+  main.js               เริ่มต้นเว็บ
+```
+
+ไฟล์ js ใช้ตัวแปรร่วมกัน จึงต้องโหลดตามลำดับใน `index.html`: ตัวช่วย → ข้อมูล → ระบบ → หน้า → เกม → ปุ่ม → main
+ถ้าเพิ่มไฟล์ใหม่ อย่าลืมใส่ `<script>` ให้ถูกตำแหน่ง
+
+## เตรียมเชื่อม Database
+
+- **ข้อมูลเนื้อหา** อยู่ใน `js/data/` ทั้งหมด เปลี่ยนให้ดึงจาก API ได้โดยไม่ต้องแตะหน้าอื่น
+- **ข้อมูลผู้ใช้** (คำตอบ บทที่เรียน คะแนน สถิติเกม) อยู่ในตัวแปร `S` ใน `js/core/storage.js` ตอนนี้ `save()` เก็บลง localStorage
+- **ล็อกอิน** อยู่ใน `js/core/actions.js` (`$('lf').onsubmit`) ตอนนี้เป็นแบบจำลอง
 
 ## หมายเหตุ
 

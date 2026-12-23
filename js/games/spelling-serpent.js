@@ -1,0 +1,18 @@
+/* เกม: นาคน้อยเลื้อยสะกด */
+const DIR={U:[0,-1],D:[0,1],L:[-1,0],R:[1,0]};
+function playSnake(){const box=$('pit'),w=box.clientWidth,c=w<560?11:17,R=w<560?12:10;box.innerHTML='<canvas id="cv"></canvas>';const cv=$('cv'),z=w/c,dp=Math.min(2,devicePixelRatio||1);cv.width=w*dp;cv.height=z*R*dp;cv.style.height=z*R+'px';const x=cv.getContext('2d');x.scale(dp,dp);
+N={c,R,z,x,b:[[4,5],[3,5],[2,5],[1,5]],o:null,d:[1,0],q:[],s:0,h:3,t:0,last:performance.now(),ws:shuf(W.filter(v=>v[1].length<9))};N.o=N.b.map(p=>[...p]);snWord();raf=requestAnimationFrame(snTick)}
+function snWord(){if(!N.ws.length)N.ws=shuf(W.filter(v=>v[1].length<9));N.w=N.ws.pop();N.i=0;N.tip=0;speak(N.w[1],1);snFood()}
+function snFood(){const n=N.w[1][N.i].toUpperCase(),abc=[...'ABCDEFGHIJKLMNOPRSTUVWY'].filter(a=>a!==n),L=[n,...shuf(abc).slice(0,3)];N.f=[];for(const ch of L){let p,k=0;do p=[Math.random()*N.c|0,Math.random()*N.R|0];while(k++<200&&(N.b.some(b=>b[0]===p[0]&&b[1]===p[1])||N.f.some(f=>f.p[0]===p[0]&&f.p[1]===p[1])||Math.abs(p[0]-N.b[0][0])+Math.abs(p[1]-N.b[0][1])<3));N.f.push({ch,p})}snBar()}
+function snBar(){const w=N.w[1].toUpperCase();info(`${N.w[0]} &nbsp;<b style="letter-spacing:.14em">${[...w].map((c,i)=>i<N.i||(N.tip&&i===N.i)||(i===0)?c:'_').join('')}</b>`,`${t('คะแนน','Score')} ${N.s} &nbsp;${t('ชีวิต','Lives')} ${N.h}`)}
+function turn(k){if(!N)return;const d=DIR[k],l=N.q.at(-1)||N.d;if(d[0]===-l[0]&&d[1]===-l[1]||d[0]===l[0]&&d[1]===l[1]||N.q.length>2)return;N.q.push(d)}
+function snTick(n){if(!N)return;if(!$('cv'))return stop();N.t+=Math.min(60,n-N.last);N.last=n;const sp=Math.max(120,215-(N.n||0)*3);if(N.t>=sp){N.t%=sp;if(N.q.length)N.d=N.q.shift();N.o=N.b.map(p=>[...p]);const h=[(N.b[0][0]+N.d[0]+N.c)%N.c,(N.b[0][1]+N.d[1]+N.R)%N.R];
+if(N.b.slice(0,-1).some(b=>b[0]===h[0]&&b[1]===h[1])){N.h--;hit(0);N.b=N.b.slice(0,4);N.o=N.o.slice(0,4);snBar();if(!N.h)return over('snake',N.s,t(`คำสุดท้าย ${N.w[1]} = ${N.w[0]}`,`Last word: ${N.w[1]}.`))}
+const f=N.f.findIndex(f=>f.p[0]===h[0]&&f.p[1]===h[1]);N.b.unshift(h);let grow=0;if(f>=0){if(N.f[f].ch===N.w[1][N.i].toUpperCase()){N.s+=hit(1);N.n=(N.n||0)+1;grow=1;N.i++;N.tip=0;if(N.i===N.w[1].length){N.s+=5;N.b=N.b.slice(0,6);snWord()}else snFood()}else{hit(0);N.h--;N.tip=1;N.f.splice(f,1);snBar();if(!N.h)return over('snake',N.s,t(`คำสุดท้าย ${N.w[1]} = ${N.w[0]}`,`Last word: ${N.w[1]}.`))}}if(!grow)N.b.pop();}snDraw(N.t/sp);raf=requestAnimationFrame(snTick)}
+function snDraw(k){const{x,z,c,R}=N;x.fillStyle='#2fbfd0';x.fillRect(0,0,c*z,R*z);x.fillStyle='#37c9d8';for(let i=0;i<c;i++)for(let j=i%2;j<R;j+=2)x.fillRect(i*z,j*z,z,z);
+const ball=(px,py,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(px,py,r,0,7);x.fill()};
+for(const f of N.f){const a=(f.p[0]+.5)*z,b=(f.p[1]+.5)*z;ball(a,b+z*.06,z*.44,'#1ba3bd');ball(a,b,z*.44,'#fff');ball(a-z*.17,b-z*.2,z*.08,'#c8f4f4');x.fillStyle='#14324f';x.font=`600 ${z*.52}px Mitr,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(f.ch,a,b+z*.03)}
+const P=N.b.map((p,i)=>{const o=N.o[i]||p,far=Math.abs(o[0]-p[0])>1||Math.abs(o[1]-p[1])>1,q=far?1:k;return[(o[0]+(p[0]-o[0])*q+.5)*z,(o[1]+(p[1]-o[1])*q+.5)*z]});
+for(let i=P.length-1;i>0;i--){const r=z*(.42-.2*i/P.length),a=P[i],b=P[i-1];if(Math.hypot(a[0]-b[0],a[1]-b[1])<z*1.6)for(let m=0;m<1;m+=.25)ball(a[0]+(b[0]-a[0])*m,a[1]+(b[1]-a[1])*m,r,i%2?'#1fc29c':'#12a585');if(i===P.length-1)ball(a[0],a[1],z*.2,'#f4502a')}
+const[hx,hy]=P[0];x.save();x.translate(hx,hy);const d=N.d;if(d[0]<0)x.scale(-1,1);else x.rotate(Math.atan2(d[1],d[0]));
+nHead(x,z*.98,{open:N.f.some(f=>Math.abs(f.p[0]-N.b[0][0])+Math.abs(f.p[1]-N.b[0][1])<2)});x.restore()}

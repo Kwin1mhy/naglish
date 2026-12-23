@@ -1,0 +1,7 @@
+/* เมาส์ นิ้ว คีย์บอร์ด: ตานาคน้อยมองตาม ปัดเปลี่ยนสถานี ควบคุมเกม */
+addEventListener('pointermove',e=>{if(view==='home'){const p=$('poke').querySelector('.pup'),r=$('poke').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height*.4,d=Math.hypot(x,y)||1;p&&p.setAttribute('transform',`translate(${x/d*5} ${y/d*5})`)}if(G){const s=$('sky').getBoundingClientRect();if(e.clientY>s.top-40&&e.clientY<s.bottom+40)G.x=e.clientX-s.left}});
+addEventListener('pointerdown',e=>{if(N&&N.run&&e.target.closest('.run')&&!e.target.closest('button'))jump()});
+addEventListener('pointerdown',e=>{if(G&&e.target.closest('#sky'))G.x=e.clientX-$('sky').getBoundingClientRect().left});
+addEventListener('keydown',e=>{const kd={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R',w:'U',s:'D',a:'L',d:'R'}[e.key];if(N&&N.run&&(e.code==='Space'||e.key==='ArrowUp')){if(!e.repeat)jump();e.preventDefault();return}if(kd&&N&&N.b){turn(kd);e.preventDefault();return}const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k&&G){G.k=k;e.preventDefault()}});addEventListener('keyup',e=>{if(G&&/Arrow/.test(e.key))G.k=0});
+let sw=null;addEventListener('pointerdown',e=>{sw=[e.clientX,e.clientY,e.target.closest('#hero')?'h':e.target.closest('.snake')?'s':'']});
+addEventListener('pointerup',e=>{if(!sw)return;const x=e.clientX-sw[0],y=e.clientY-sw[1],w=sw[2];sw=null;if(w==='h'&&Math.abs(x)>60&&Math.abs(x)>Math.abs(y)*1.5)station(S.st==='lkb'?'ptw':'lkb');if(w==='s'&&Math.max(Math.abs(x),Math.abs(y))>18)turn(Math.abs(x)>Math.abs(y)?x>0?'R':'L':y>0?'D':'U')});
